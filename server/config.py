@@ -92,7 +92,7 @@ class Config:
     # Email
     RESEND_API_KEY = _clean("RESEND_API_KEY", "")
     SENDGRID_API_KEY = _clean("SENDGRID_API_KEY", "")
-    EMAIL_FROM = _clean("EMAIL_FROM", "DEVNEXUS TECH <noreply@devnexustech.com>")
+    EMAIL_FROM = _clean("EMAIL_FROM", "DEVNEXUS TECH <onboarding@resend.dev>")
     NOTIFICATION_RECEIVER = _clean("NOTIFICATION_RECEIVER", "wa363969@gmail.com")
     SMTP_HOST = _clean("SMTP_HOST", "smtp.gmail.com")
     SMTP_PORT = int(_clean("SMTP_PORT", "587") or 587)
