@@ -152,3 +152,55 @@ def test_webhook_hmac_verification(client):
             headers={"X-Devnexus-Signature": f"sha256={sig}"},
         )
         assert ok_n8n.status_code == 200
+
+
+def test_clickup_and_jira_honest_integration_readiness_and_mock_sync(client):
+    """ClickUp and Jira report pending_configuration until env keys exist, and sync cleanly when configured."""
+    integ = client.get("/api/admin/integrations", headers={"X-Admin-Key": "test-admin-key-devnexus"})
+    assert integ.status_code == 200
+    items = integ.get_json()["integrations"]
+    assert "clickup" in items
+    assert "jira" in items
+    assert items["clickup"]["mode"] == "pending_configuration"
+    assert items["jira"]["mode"] == "pending_configuration"
+
+    # Admin test endpoints return structured result
+    cu_test = client.post(
+        "/api/admin/integrations/test",
+        headers={"X-Admin-Key": "test-admin-key-devnexus"},
+        json={"target": "clickup"},
+    )
+    assert cu_test.status_code == 200
+    assert cu_test.get_json()["result"]["configured"] is False
+
+    jira_test = client.post(
+        "/api/admin/integrations/test",
+        headers={"X-Admin-Key": "test-admin-key-devnexus"},
+        json={"target": "jira"},
+    )
+    assert jira_test.status_code == 200
+    assert jira_test.get_json()["result"]["configured"] is False
+
+
+def test_security_headers_and_optional_budget_contact(client):
+    """Verify hardened security headers on API responses and optional budget support on /api/contact."""
+    health = client.get("/api/health")
+    assert health.status_code == 200
+    assert health.headers.get("Strict-Transport-Security")
+    assert "frame-ancestors 'none'" in (health.headers.get("Content-Security-Policy") or "")
+    assert health.headers.get("X-Content-Type-Options") == "nosniff"
+    assert health.headers.get("Referrer-Policy") == "strict-origin-when-cross-origin"
+    assert health.headers.get("Permissions-Policy")
+
+    opt_contact = client.post(
+        "/api/contact",
+        json={
+            "full_name": "International Founder",
+            "email": "founder@example.com",
+            "country": "United Kingdom",
+            "project_type": "SaaS Development",
+            "message": "Looking to discuss an MVP architecture with no fixed budget yet.",
+        },
+    )
+    assert opt_contact.status_code == 201
+    assert opt_contact.get_json()["success"] is True

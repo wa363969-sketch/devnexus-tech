@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { apiUrl } from '../lib/api';
 import {
   account,
   ID,
@@ -66,7 +67,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       try {
         const jwtObj = await account.createJWT();
-        const res = await fetch('/api/auth/session', {
+        const res = await fetch(apiUrl('/api/auth/session'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

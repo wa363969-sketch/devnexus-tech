@@ -1,0 +1,27 @@
+# DevNexus Tech
+> Dream. Develop. Deploy. — Innovation Beyond Limits.
+
+DevNexus Tech is an independent software development and digital technology business led by Founder & Software Architect Shabeer Ahmed. Serving international clients across the United States, United Kingdom, Canada, Europe, and Pakistan.
+
+- Website: https://devnexus-tech.vercel.app/
+- Contact Email: wa363969@gmail.com
+- WhatsApp Direct: +92 340 4942126
+
+## Core Services
+- [Website Development](https://devnexus-tech.vercel.app/services#website-development): Modern, responsive websites designed to strengthen your online presence.
+- [Web Application Development](https://devnexus-tech.vercel.app/services#web-application-development): Powerful web applications built around your business requirements.
+- [Mobile App Development](https://devnexus-tech.vercel.app/services#mobile-app-development): User-friendly Android and iOS applications for your customers.
+- [Custom Software Development](https://devnexus-tech.vercel.app/services#custom-software-development): Tailored software solutions that simplify complex business operations.
+- [SaaS Development](https://devnexus-tech.vercel.app/services#saas-development): Scalable SaaS platforms built to turn ideas into digital products.
+- [AI Integration & Automation](https://devnexus-tech.vercel.app/services#ai-integration-automation): Intelligent automation that reduces repetitive work and improves efficiency.
+- [ERP & CRM Development](https://devnexus-tech.vercel.app/services#erp-crm-development): Centralized business systems to manage customers, operations, and workflows.
+- [UI/UX Design](https://devnexus-tech.vercel.app/services#ui-ux-design): Clean, intuitive interfaces focused on usability and user experience.
+- [SEO & Website Optimization](https://devnexus-tech.vercel.app/services#seo-website-optimization): Search-friendly websites optimized for performance and discoverability.
+
+## Technical Guides & Answer Hub
+- [Knowledge Center & Guides](https://devnexus-tech.vercel.app/insights): Software engineering tutorials, architecture comparisons, and startup technology resources.
+- [Frequently Asked Questions](https://devnexus-tech.vercel.app/faq): Direct answers on website costs, SaaS MVPs, AI automation, and ERP vs CRM.
+- [Architectural Concept Portfolio](https://devnexus-tech.vercel.app/portfolio): Clearly labelled demonstration software architectures.
+- [Start a Project](https://devnexus-tech.vercel.app/start-project): Project scope and consultation request portal.
+
+Note: `llms.txt` is provided as a concise experimental discovery summary alongside standard `sitemap.xml`, `robots.txt`, and JSON-LD Schema.org structured data.

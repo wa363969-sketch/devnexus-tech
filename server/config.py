@@ -134,10 +134,26 @@ class Config:
     GEMINI_API_KEY = _clean("GEMINI_API_KEY", "")
     GEMINI_MODEL = _clean("GEMINI_MODEL", "gemini-2.0-flash")
 
+    # Supabase (Omnichannel Database & pgvector RAG)
+    SUPABASE_URL = _clean("SUPABASE_URL", "").rstrip("/")
+    SUPABASE_SERVICE_ROLE_KEY = _clean("SUPABASE_SERVICE_ROLE_KEY", "")
+    SUPABASE_ANON_KEY = _clean("SUPABASE_ANON_KEY", "")
+
     # Automation (n8n)
     N8N_WEBHOOK_URL = _clean("N8N_WEBHOOK_URL", "")
     N8N_WEBHOOK_SECRET = _clean("N8N_WEBHOOK_SECRET", "")
     N8N_INBOUND_SECRET = _clean("N8N_INBOUND_SECRET", "")
+
+    # ClickUp Project & Lead Tracking
+    CLICKUP_API_TOKEN = _clean("CLICKUP_API_TOKEN", "")
+    CLICKUP_LIST_ID = _clean("CLICKUP_LIST_ID", "")
+
+    # Jira Cloud Issue Tracking
+    JIRA_BASE_URL = _clean("JIRA_BASE_URL", "")
+    JIRA_EMAIL = _clean("JIRA_EMAIL", "")
+    JIRA_API_TOKEN = _clean("JIRA_API_TOKEN", "")
+    JIRA_PROJECT_KEY = _clean("JIRA_PROJECT_KEY", "")
+    JIRA_ISSUE_TYPE = _clean("JIRA_ISSUE_TYPE", "Task")
 
     # Analytics
     GA4_MEASUREMENT_ID = _clean("GA4_MEASUREMENT_ID", "")
@@ -188,9 +204,30 @@ def get_integration_status() -> dict:
 
     openai_ready = _is_real_secret(Config.OPENAI_API_KEY)
     gemini_ready = _is_real_secret(Config.GEMINI_API_KEY)
+    supabase_ready = bool(_is_real_secret(Config.SUPABASE_URL) and _is_real_secret(Config.SUPABASE_SERVICE_ROLE_KEY))
     n8n_ready = _is_real_secret(Config.N8N_WEBHOOK_URL)
+    clickup_ready = bool(_is_real_secret(Config.CLICKUP_API_TOKEN) and _is_real_secret(Config.CLICKUP_LIST_ID))
+    jira_ready = bool(
+        _is_real_secret(Config.JIRA_BASE_URL)
+        and _is_real_secret(Config.JIRA_EMAIL)
+        and _is_real_secret(Config.JIRA_API_TOKEN)
+        and _is_real_secret(Config.JIRA_PROJECT_KEY)
+    )
 
     return {
+        "supabase": {
+            "name": "Supabase PostgreSQL & Vector RAG",
+            "category": "database",
+            "configured": supabase_ready,
+            "mode": "live" if supabase_ready else "pending_configuration",
+            "missing_vars": [
+                k for k, v in [
+                    ("SUPABASE_URL", Config.SUPABASE_URL),
+                    ("SUPABASE_SERVICE_ROLE_KEY", Config.SUPABASE_SERVICE_ROLE_KEY),
+                ] if not _is_real_secret(v)
+            ],
+            "notes": "Powers centralized conversation memory, RAG knowledge search, leads, and customer project verification.",
+        },
         "appwrite": {
             "name": "Appwrite Auth, Database & Storage",
             "category": "backend",
@@ -254,6 +291,34 @@ def get_integration_status() -> dict:
             "mode": "live" if n8n_ready else "pending_configuration",
             "missing_vars": [] if n8n_ready else ["N8N_WEBHOOK_URL"],
             "notes": "Fires HMAC-SHA256 signed JSON events for new inquiries, lead updates, project milestones, and payments.",
+        },
+        "clickup": {
+            "name": "ClickUp Task & Lead Sync",
+            "category": "project_management",
+            "configured": clickup_ready,
+            "mode": "live" if clickup_ready else "pending_configuration",
+            "missing_vars": [
+                k for k, v in [
+                    ("CLICKUP_API_TOKEN", Config.CLICKUP_API_TOKEN),
+                    ("CLICKUP_LIST_ID", Config.CLICKUP_LIST_ID),
+                ] if not _is_real_secret(v)
+            ],
+            "notes": "Automatically creates ClickUp tasks in your delivery list for incoming project inquiries.",
+        },
+        "jira": {
+            "name": "Jira Cloud Engineering Tracker",
+            "category": "project_management",
+            "configured": jira_ready,
+            "mode": "live" if jira_ready else "pending_configuration",
+            "missing_vars": [
+                k for k, v in [
+                    ("JIRA_BASE_URL", Config.JIRA_BASE_URL),
+                    ("JIRA_EMAIL", Config.JIRA_EMAIL),
+                    ("JIRA_API_TOKEN", Config.JIRA_API_TOKEN),
+                    ("JIRA_PROJECT_KEY", Config.JIRA_PROJECT_KEY),
+                ] if not _is_real_secret(v)
+            ],
+            "notes": "Mirrors qualified leads and project briefs into Atlassian Jira Cloud issues.",
         },
         "stripe": {
             "name": "Stripe Payments",

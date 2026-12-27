@@ -10,9 +10,11 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import SeoHead from '../components/SeoHead';
-import { FALLBACK_SERVICES } from '../data/companyData';
+import { FALLBACK_SERVICES, ONE_LINE_SERVICES } from '../data/companyData';
 import { apiRequest } from '../lib/api';
+import { trackConversionEvent } from '../lib/analytics';
 import { uploadBriefToAppwriteStorage } from '../lib/appwrite';
+import { buildBreadcrumbSchema } from '../lib/structuredData';
 import { useAuth } from '../context/AuthContext';
 import type { ServiceItem } from '../types';
 
@@ -29,7 +31,10 @@ const INTEGRATIONS_CHECKLIST = [
 export default function StartProjectPage({ services }: { services?: ServiceItem[] }) {
   const [searchParams] = useSearchParams();
   const { user } = useAuth();
-  const serviceList = services && services.length > 0 ? services : FALLBACK_SERVICES;
+  const serviceList =
+    services && services.length > 0
+      ? services
+      : ONE_LINE_SERVICES.map((s) => ({ ...FALLBACK_SERVICES[0], slug: s.slug, title: s.title }));
 
   const [form, setForm] = useState({
     full_name: user?.name || '',
@@ -164,6 +169,7 @@ export default function StartProjectPage({ services }: { services?: ServiceItem[
         } catch {
           // ignore
         }
+        trackConversionEvent('project_brief_submit', form.project_type);
         setResult({
           type: 'success',
           text: `Project brief #${res.data.inquiry_id ?? ''} submitted successfully!${fileNotice} Our architects will reply within 24 hours with a milestone roadmap.`,
@@ -184,8 +190,13 @@ export default function StartProjectPage({ services }: { services?: ServiceItem[
   return (
     <div className="bg-slate-50 dark:bg-navy-950 min-h-screen py-16">
       <SeoHead
-        title="Start a Project — DEVNEXUS TECH | Project Scope & Discovery"
-        description="Submit your project requirements, timeline, budget, and integration goals to start building with DEVNEXUS TECH."
+        title="Start Your Project — DevNexus Tech | Scope & Consultation"
+        description="Submit your website, SaaS, mobile app, custom software, or AI automation brief to DevNexus Tech."
+        canonicalPath="/start-project"
+        structuredData={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Start Your Project', path: '/start-project' },
+        ])}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">

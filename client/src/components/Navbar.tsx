@@ -21,6 +21,7 @@ const NAV_LINKS = [
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
   { label: 'Portfolio', to: '/portfolio' },
+  { label: 'Insights', to: '/insights' },
   { label: 'Technologies', to: '/technologies' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -42,21 +43,30 @@ export default function Navbar({ announcement }: { announcement?: { enabled?: bo
     setMobileOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
+
   return (
     <>
       {announcement?.enabled && announcement?.text && (
-        <div className="bg-slate-900 dark:bg-navy-900 border-b border-slate-800 text-slate-200 text-xs py-2 px-4">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2.5 text-center">
+        <div className="bg-slate-900 dark:bg-navy-900 border-b border-slate-800 text-slate-200 text-xs py-2 px-3 sm:px-4">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center">
             {announcement.badge && (
               <span className="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 font-mono text-[10px] font-semibold tracking-wider">
                 {announcement.badge}
               </span>
             )}
-            <span className="text-slate-300">{announcement.text}</span>
-            {announcement.cta_label && (
+            <span className="text-slate-300 text-[11px] sm:text-xs">{announcement.text}</span>
+              {announcement.cta_label && (
               <Link
                 to={announcement.cta_href || '/start-project'}
-                className="text-electric-400 hover:text-white font-semibold inline-flex items-center gap-1 underline underline-offset-4"
+                className="text-electric-400 hover:text-white font-semibold inline-flex items-center gap-1 underline underline-offset-4 min-h-[36px] px-1 whitespace-nowrap"
               >
                 <span>{announcement.cta_label}</span>
                 <ArrowRight className="w-3 h-3" />
@@ -92,7 +102,7 @@ export default function Navbar({ announcement }: { announcement?: { enabled?: bo
                 <NavLink
                   key={item.to}
                   to={item.to}
-                  className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors ${
+                  className={`relative px-2.5 xl:px-3.5 py-1.5 text-[13px] xl:text-sm font-medium rounded-full transition-colors whitespace-nowrap ${
                     isActive
                       ? 'text-sky-700 dark:text-white'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -145,19 +155,19 @@ export default function Navbar({ announcement }: { announcement?: { enabled?: bo
               ) : (
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-sky-500/60 hover:text-sky-700 dark:hover:text-electric-400 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 xl:px-4 min-h-[40px] rounded-xl text-xs xl:text-sm font-medium text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-sky-500/60 hover:text-sky-700 dark:hover:text-electric-400 transition-colors whitespace-nowrap shrink-0"
                 >
-                  <LogIn className="w-4 h-4" />
+                  <LogIn className="w-4 h-4 shrink-0" />
                   <span>Sign In</span>
                 </Link>
               )}
 
               <Link
                 to="/start-project"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white dark:text-navy-950 bg-gradient-to-r from-sky-600 to-blue-600 dark:from-electric-400 dark:to-electric-500 hover:opacity-95 shadow-glow-sm transition-all"
+                className="inline-flex items-center gap-2 px-3.5 xl:px-4 min-h-[40px] rounded-xl text-xs xl:text-sm font-semibold text-white dark:text-navy-950 bg-gradient-to-r from-sky-600 to-blue-600 dark:from-electric-400 dark:to-electric-500 hover:opacity-95 shadow-glow-sm transition-all whitespace-nowrap shrink-0"
               >
                 <span>Start a Project</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </Link>
             </div>
 

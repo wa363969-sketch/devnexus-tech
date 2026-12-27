@@ -70,46 +70,48 @@ export default function ConsentBanner({
   };
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-40 glass-panel rounded-2xl p-4 shadow-2xl border border-slate-200 dark:border-slate-700/70">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-600 dark:text-electric-400 flex items-center justify-center shrink-0">
+    <div
+      role="dialog"
+      aria-label="Privacy and analytics preferences"
+      className="fixed bottom-3 left-3 right-20 sm:left-6 sm:right-24 sm:max-w-3xl z-40 bg-white/95 dark:bg-navy-900/95 backdrop-blur-xl rounded-2xl px-3.5 py-2.5 shadow-2xl border border-slate-200 dark:border-slate-700"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+        <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+          <div className="w-7 h-7 rounded-lg bg-sky-500/10 text-sky-600 dark:text-electric-400 flex items-center justify-center shrink-0">
             <ShieldCheck className="w-4 h-4" />
           </div>
-          <div className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            <p className="font-semibold text-slate-900 dark:text-white mb-1">Privacy & Analytics Preferences</p>
-            <p>
-              Essential cookies support authentication & theme state. Analytics tags load only with consent.{' '}
-              <Link to="/legal/privacy" className="text-sky-600 dark:text-electric-400 underline">
-                Privacy Policy
-              </Link>
-            </p>
-          </div>
+          <p className="text-[11px] sm:text-xs leading-snug text-slate-600 dark:text-slate-300">
+            <strong className="font-semibold text-slate-900 dark:text-white">Privacy &amp; Analytics:</strong>{' '}
+            Essential cookies support auth &amp; theme. Analytics load only with consent.{' '}
+            <Link to="/legal/privacy" className="text-sky-600 dark:text-electric-400 underline whitespace-nowrap">
+              Privacy Policy
+            </Link>
+          </p>
         </div>
-        <button
-          type="button"
-          onClick={() => handleDecision('declined')}
-          className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1"
-          aria-label="Close privacy banner"
-        >
-          <X className="w-4 h-4" />
-        </button>
-      </div>
-      <div className="flex items-center justify-end gap-2 mt-3">
-        <button
-          type="button"
-          onClick={() => handleDecision('declined')}
-          className="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer"
-        >
-          Essential Only
-        </button>
-        <button
-          type="button"
-          onClick={() => handleDecision('accepted')}
-          className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 dark:bg-electric-500 text-white dark:text-navy-950 hover:opacity-90 cursor-pointer"
-        >
-          Accept Analytics
-        </button>
+        <div className="flex items-center justify-end gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => handleDecision('declined')}
+            className="px-3 min-h-[34px] rounded-lg text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+          >
+            Essential Only
+          </button>
+          <button
+            type="button"
+            onClick={() => handleDecision('accepted')}
+            className="px-3 min-h-[34px] rounded-lg text-[11px] sm:text-xs font-semibold bg-sky-600 dark:bg-electric-500 text-white dark:text-navy-950 hover:opacity-90 cursor-pointer whitespace-nowrap"
+          >
+            Accept Analytics
+          </button>
+          <button
+            type="button"
+            onClick={() => handleDecision('declined')}
+            className="text-slate-400 hover:text-slate-600 dark:hover:text-white min-w-[32px] min-h-[32px] flex items-center justify-center rounded-lg cursor-pointer shrink-0"
+            aria-label="Close privacy banner"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </div>
   );

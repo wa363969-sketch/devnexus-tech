@@ -14,6 +14,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { COMPANY } from '../data/companyData';
+import { apiUrl } from '../lib/api';
 
 interface ChatMessage {
   id: string;
@@ -205,7 +206,7 @@ export default function AIAssistantWidget() {
         content: m.text,
       }));
 
-      const res = await fetch('/api/ai/chat', {
+      const res = await fetch(apiUrl('/api/ai/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -285,7 +286,7 @@ export default function AIAssistantWidget() {
 
       {/* Floating Chat Container */}
       {isOpen && (
-        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[420px] h-[580px] max-h-[82vh] glass-panel rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div className="fixed bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[420px] h-[540px] sm:h-[580px] max-h-[78vh] glass-panel rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
           {/* Header */}
           <div className="px-4 py-3.5 bg-slate-900 dark:bg-navy-950 border-b border-slate-800 flex items-center justify-between text-white">
             <div className="flex items-center gap-2.5">

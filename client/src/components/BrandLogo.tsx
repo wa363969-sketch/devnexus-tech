@@ -41,8 +41,8 @@ export default function BrandLogo({ compact = false, size = 'md' }: BrandLogoPro
           <span className="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
             DEVNEXUS <span className="text-sky-600 dark:text-electric-400">TECH</span>
           </span>
-          <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 mt-1">
-            Software & AI Systems
+          <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mt-1">
+            Dream. Develop. Deploy.
           </span>
         </div>
       )}

@@ -11,6 +11,7 @@ import Footer from './components/Footer';
 import PageLoader from './components/PageLoader';
 import ConsentBanner from './components/ConsentBanner';
 import AIAssistantWidget from './components/AIAssistantWidget';
+import SeoHead from './components/SeoHead';
 import { GuestOnlyRoute, ProtectedRoute } from './components/ProtectedRoute';
 
 import HomePage from './pages/HomePage';
@@ -19,6 +20,9 @@ const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 const TechnologiesPage = lazy(() => import('./pages/TechnologiesPage'));
+const InsightsPage = lazy(() => import('./pages/InsightsPage'));
+const ArticleDetailPage = lazy(() => import('./pages/ArticleDetailPage'));
+const FaqPage = lazy(() => import('./pages/FaqPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const StartProjectPage = lazy(() => import('./pages/StartProjectPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
@@ -54,18 +58,39 @@ function ScrollToTop() {
 
 function NotFoundPage() {
   return (
-    <div className="min-h-[65vh] flex flex-col items-center justify-center px-4 text-center space-y-4">
-      <span className="text-xs font-mono text-sky-600 dark:text-electric-400">ERROR 404</span>
-      <h1 className="font-display text-4xl font-bold text-slate-900 dark:text-white">Page Not Found</h1>
-      <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md">
-        The route you requested does not exist on DEVNEXUS TECH.
+    <div className="min-h-[65vh] flex flex-col items-center justify-center px-4 py-16 text-center space-y-5">
+      <SeoHead
+        title="Page Not Found (404) — DevNexus Tech"
+        description="The requested page could not be found on DevNexus Tech. Explore our services, portfolio, or knowledge hub."
+        noindex
+      />
+      <span className="text-xs font-mono px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-600 dark:text-electric-400">
+        ERROR 404
+      </span>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Page Not Found</h1>
+      <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+        The URL you requested does not exist on DevNexus Tech. Navigate back home or explore our software services and guides.
       </p>
-      <Link
-        to="/"
-        className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-sky-600 dark:bg-electric-500 text-white dark:text-navy-950"
-      >
-        Return Home
-      </Link>
+      <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <Link
+          to="/"
+          className="px-5 min-h-[44px] inline-flex items-center rounded-xl text-sm font-semibold bg-sky-600 dark:bg-electric-500 text-white dark:text-navy-950"
+        >
+          Return Home
+        </Link>
+        <Link
+          to="/services"
+          className="px-5 min-h-[44px] inline-flex items-center rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white"
+        >
+          Explore Services
+        </Link>
+        <Link
+          to="/insights"
+          className="px-5 min-h-[44px] inline-flex items-center rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white"
+        >
+          Knowledge Hub
+        </Link>
+      </div>
     </div>
   );
 }
@@ -112,6 +137,9 @@ function AppShell() {
           <Route path="/portfolio" element={<PortfolioPage portfolio={bootstrap?.portfolio} />} />
           <Route path="/portfolio/:slug" element={<ProjectDetailPage portfolio={bootstrap?.portfolio} />} />
           <Route path="/technologies" element={<TechnologiesPage />} />
+          <Route path="/insights" element={<InsightsPage />} />
+          <Route path="/insights/:slug" element={<ArticleDetailPage />} />
+          <Route path="/faq" element={<FaqPage />} />
           <Route path="/contact" element={<ContactPage services={bootstrap?.services} />} />
           <Route path="/start-project" element={<StartProjectPage services={bootstrap?.services} />} />
 

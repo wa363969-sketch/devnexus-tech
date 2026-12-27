@@ -1,22 +1,37 @@
 {
-  "name": "shabeer-ahmed-portfolio",
-  "version": "1.0.0",
-  "description": "Premium Personal Developer Portfolio for Shabeer Ahmed – Independent Software Developer",
+  "name": "devnexus-tech",
+  "version": "2.1.0",
+  "description": "DEVNEXUS TECH — Full-Stack Web Platform (React/Vite Frontend + Node.js Express Backend)",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
+    "start": "node src/server.js",
     "dev:client": "cd client && npm run dev",
-    "dev:server": "python server/app.py",
-    "build": "cd client && npm install && npm run build",
+    "dev:server": "node --watch src/server.js",
+    "build": "node build.cjs",
     "build:client": "cd client && npm run build",
-    "start": "python server/app.py"
+    "test:node": "node --test tests-node/*.test.js",
+    "start:python": "python server/app.py"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nodemailer": "^6.10.0",
+    "pg": "^8.13.3",
+    "sql.js": "^1.12.0"
   },
   "keywords": [
+    "devnexus-tech",
     "portfolio",
-    "developer",
-    "python",
-    "flask",
+    "nodejs",
+    "express",
     "react",
+    "vite",
     "tailwind",
-    "freelancer"
+    "hostinger"
   ],
   "author": "Shabeer Ahmed",
   "license": "MIT"

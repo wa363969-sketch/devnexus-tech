@@ -90,7 +90,7 @@ export default function ProjectEstimator() {
                   key={cur}
                   type="button"
                   onClick={() => setCurrency(cur)}
-                  className={`px-3 py-1 rounded-lg transition-colors cursor-pointer ${
+                  className={`px-3.5 min-h-[36px] rounded-lg transition-colors cursor-pointer ${
                     currency === cur
                       ? 'bg-sky-600 dark:bg-electric-500 text-white dark:text-navy-950 font-bold'
                       : 'text-slate-600 dark:text-slate-400'

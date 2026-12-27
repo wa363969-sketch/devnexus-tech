@@ -30,6 +30,8 @@ from server.services.email_service import send_email
 from server.services.whatsapp_service import send_whatsapp_message
 from server.services.n8n_service import dispatch_n8n_event
 from server.services.appwrite_service import test_appwrite_connection
+from server.services.clickup_service import test_clickup_connection
+from server.services.jira_service import test_jira_connection
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/api/admin")
 
@@ -579,6 +581,10 @@ def test_integration():
         return jsonify({"success": True, "result": test_appwrite_connection()}), 200
     if target == "n8n":
         return jsonify({"success": True, "result": dispatch_n8n_event("system.test", {"ping": "devnexus"})}), 200
+    if target == "clickup":
+        return jsonify({"success": True, "result": test_clickup_connection()}), 200
+    if target == "jira":
+        return jsonify({"success": True, "result": test_jira_connection()}), 200
     return jsonify({"success": True, "result": get_integration_status().get(target, {"configured": False})}), 200
 
 
@@ -587,3 +593,199 @@ def test_integration():
 def list_audit_logs():
     logs = AuditLog.query.order_by(AuditLog.created_at.desc()).limit(100).all()
     return jsonify({"success": True, "logs": [l.to_dict() for l in logs]}), 200
+
+
+# ------------------------------------------------------------------------------
+# DEVNEXUS AI — Central Brain, Conversations, Leads & Handover Management
+# ------------------------------------------------------------------------------
+from server.services.supabase_service import (  # noqa: E402
+    get_ai_settings,
+    update_ai_setting,
+    get_all_conversations,
+    get_conversation_history,
+    set_conversation_ai_status,
+    save_message,
+    get_leads as get_supabase_leads,
+    update_lead as update_supabase_lead,
+    get_handovers,
+    resolve_handover,
+    get_notifications,
+    _FALLBACK_STORE,
+)
+
+
+@admin_bp.route("/ai/settings", methods=["GET", "PUT"])
+@require_admin
+def manage_ai_settings():
+    if request.method == "GET":
+        settings = get_ai_settings()
+        return jsonify({"success": True, "settings": settings}), 200
+
+    data = request.get_json(silent=True) or {}
+    update_ai_setting(data)
+    log_audit("ai_settings_updated", "ai_settings", {"keys": list(data.keys())})
+    return jsonify({"success": True, "settings": get_ai_settings()}), 200
+
+
+@admin_bp.route("/ai/conversations", methods=["GET"])
+@require_admin
+def list_ai_conversations():
+    channel = request.args.get("channel")
+    convos = get_all_conversations(channel=channel, limit=100)
+    return jsonify({"success": True, "total": len(convos), "conversations": convos}), 200
+
+
+@admin_bp.route("/ai/conversations/<conversation_id>/messages", methods=["GET"])
+@require_admin
+def get_ai_conversation_messages(conversation_id):
+    limit = int(request.args.get("limit", 50))
+    messages = get_conversation_history(conversation_id, limit=limit)
+    return jsonify({"success": True, "conversation_id": conversation_id, "messages": messages}), 200
+
+
+@admin_bp.route("/ai/conversations/<conversation_id>/toggle", methods=["POST"])
+@require_admin
+def toggle_ai_conversation(conversation_id):
+    body = request.get_json(silent=True) or {}
+    enable = bool(body.get("is_ai_enabled", True))
+    status = "active" if enable else "paused"
+    set_conversation_ai_status(conversation_id, is_enabled=enable, status=status)
+    log_audit("ai_conversation_toggled", f"conversation:{conversation_id}", {"is_ai_enabled": enable})
+    return jsonify({"success": True, "conversation_id": conversation_id, "is_ai_enabled": enable, "status": status}), 200
+
+
+@admin_bp.route("/ai/conversations/<conversation_id>/reply", methods=["POST"])
+@require_admin
+def send_human_agent_reply(conversation_id):
+    body = request.get_json(silent=True) or {}
+    text = sanitize_text(body.get("text"), 2000)
+    channel = sanitize_text(body.get("channel") or "website", 20)
+    recipient = sanitize_text(body.get("recipient"), 40)
+
+    if not text:
+        return jsonify({"success": False, "error": "Reply text is required."}), 400
+
+    msg = save_message(
+        conversation_id=conversation_id,
+        sender_type="human_agent",
+        channel=channel,
+        content=text,
+        mode_used="human_takeover",
+    )
+
+    if channel == "whatsapp" and recipient:
+        send_whatsapp_message(to_number=recipient, text_body=text)
+
+    log_audit("human_agent_reply_sent", f"conversation:{conversation_id}", {"channel": channel})
+    return jsonify({"success": True, "message": msg}), 200
+
+
+@admin_bp.route("/leads", methods=["GET", "PATCH"])
+@require_admin
+def manage_admin_leads():
+    if request.method == "GET":
+        status = request.args.get("status")
+        leads = get_supabase_leads(limit=100, status=status)
+        return jsonify({"success": True, "total": len(leads), "leads": leads}), 200
+
+    body = request.get_json(silent=True) or {}
+    lead_id = body.get("lead_id") or body.get("id")
+    if not lead_id:
+        return jsonify({"success": False, "error": "lead_id is required."}), 400
+
+    updates = {k: body[k] for k in ["status", "priority", "notes", "score"] if k in body}
+    updated = update_supabase_lead(str(lead_id), updates)
+    log_audit("lead_updated", f"lead:{lead_id}", updates)
+    return jsonify({"success": updated}), 200
+
+
+@admin_bp.route("/knowledge-base", methods=["GET", "POST", "DELETE"])
+@require_admin
+def manage_knowledge_base():
+    if request.method == "GET":
+        items = _FALLBACK_STORE.get("knowledge_base", [])
+        return jsonify({"success": True, "items": items}), 200
+
+    if request.method == "POST":
+        body = request.get_json(silent=True) or {}
+        new_item = {
+            "id": f"kb-{uuid.uuid4().hex[:6]}",
+            "category": sanitize_text(body.get("category") or "general", 40),
+            "title": sanitize_text(body.get("title") or "Article", 140),
+            "content": sanitize_text(body.get("content") or "", 4000),
+            "tags": body.get("tags") if isinstance(body.get("tags"), list) else [],
+        }
+        _FALLBACK_STORE["knowledge_base"].append(new_item)
+        log_audit("knowledge_item_added", f"kb:{new_item['id']}")
+        return jsonify({"success": True, "item": new_item}), 201
+
+    item_id = request.args.get("id")
+    _FALLBACK_STORE["knowledge_base"] = [k for k in _FALLBACK_STORE["knowledge_base"] if k.get("id") != item_id]
+    log_audit("knowledge_item_deleted", f"kb:{item_id}")
+    return jsonify({"success": True}), 200
+
+
+@admin_bp.route("/handovers", methods=["GET", "POST"])
+@require_admin
+def manage_handovers():
+    if request.method == "GET":
+        status = request.args.get("status")
+        items = get_handovers(status=status)
+        return jsonify({"success": True, "handovers": items}), 200
+
+    body = request.get_json(silent=True) or {}
+    handover_id = body.get("handover_id")
+    convo_id = body.get("conversation_id")
+    if not handover_id:
+        return jsonify({"success": False, "error": "handover_id is required."}), 400
+
+    resolve_handover(handover_id, conversation_id=convo_id)
+    log_audit("handover_resolved", f"handover:{handover_id}")
+    return jsonify({"success": True, "message": "Handover marked resolved. AI assistant resumed."}), 200
+
+
+@admin_bp.route("/notifications", methods=["GET"])
+@require_admin
+def list_admin_notifications():
+    notifs = get_notifications(limit=50)
+    return jsonify({"success": True, "notifications": notifs}), 200
+
+
+@admin_bp.route("/ai/analytics", methods=["GET"])
+@require_admin
+def get_ai_analytics():
+    all_conversations = get_all_conversations(limit=1000)
+    all_leads = get_supabase_leads(limit=1000)
+    all_notifs = get_notifications(limit=1000)
+
+    channel_counts = {}
+    for c in all_conversations:
+        ch = c.get("channel", "unknown")
+        channel_counts[ch] = channel_counts.get(ch, 0) + 1
+
+    total_leads = len(all_leads)
+    converted = sum(1 for l in all_leads if l.get("status") == "converted")
+    ai_settings = get_ai_settings()
+
+    analytics = {
+        "conversations": {"total": len(all_conversations), "by_channel": channel_counts},
+        "leads": {
+            "total": total_leads,
+            "high_priority": sum(1 for l in all_leads if l.get("priority") == "high"),
+            "medium_priority": sum(1 for l in all_leads if l.get("priority") == "medium"),
+            "low_priority": sum(1 for l in all_leads if l.get("priority") == "low"),
+            "contacted": sum(1 for l in all_leads if l.get("status") in ("contacted", "qualified", "converted")),
+            "converted": converted,
+            "conversion_rate": round(converted / total_leads * 100, 1) if total_leads > 0 else 0,
+        },
+        "notifications": {
+            "total": len(all_notifs),
+            "unread": sum(1 for n in all_notifs if not n.get("is_read", False)),
+        },
+        "ai_health": {
+            "global_ai_enabled": ai_settings.get("is_global_ai_enabled", True),
+            "default_provider": ai_settings.get("default_provider", "openai"),
+        },
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    return jsonify({"success": True, "analytics": analytics}), 200

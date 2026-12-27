@@ -1,10 +1,39 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Compass, Eye, ShieldCheck, Target, UserCheck } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import { COMPANY, WHY_CHOOSE_US } from '../data/companyData';
+import { buildBreadcrumbSchema, SITE_URL } from '../lib/structuredData';
 
 export default function AboutPage() {
+  const aboutSchemas = useMemo(
+    () => [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'About Us', path: '/about' },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        url: `${SITE_URL}/about`,
+        name: 'About DevNexus Tech & Founder Shabeer Ahmed',
+        mainEntity: {
+          '@type': 'Person',
+          name: COMPANY.founder.name,
+          jobTitle: COMPANY.founder.role,
+          email: COMPANY.contact.directEmail,
+          url: `${SITE_URL}/about`,
+          sameAs: [COMPANY.contact.github, COMPANY.contact.linkedin],
+          worksFor: {
+            '@type': 'Organization',
+            '@id': `${SITE_URL}/#organization`,
+            name: COMPANY.name,
+          },
+        },
+      },
+    ],
+    []
+  );
   const values = [
     {
       title: 'Radical Transparency',
@@ -27,23 +56,26 @@ export default function AboutPage() {
   return (
     <div className="bg-slate-50 dark:bg-navy-950 min-h-screen">
       <SeoHead
-        title="About Us — DEVNEXUS TECH | Mission, Approach & Founder"
-        description="Learn about DEVNEXUS TECH, our mission, engineering values, delivery approach, and founder Shabeer Ahmed."
+        title="About DevNexus Tech — Mission, Independent Studio & Founder Shabeer Ahmed"
+        description="Learn about DevNexus Tech (Dream. Develop. Deploy.), an independent software development studio founded by Shabeer Ahmed serving international startups and SMBs."
+        canonicalPath="/about"
+        structuredData={aboutSchemas}
       />
 
       {/* Header */}
-      <section className="py-20 bg-white dark:bg-navy-900/40 border-b border-slate-200 dark:border-slate-800/80 architectural-grid">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-electric-400 font-semibold">
-            About DEVNEXUS TECH
-          </span>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mt-3 leading-tight">
-            Engineering Digital Excellence for Pakistan & Global Markets.
-          </h1>
-          <p className="text-lg text-slate-600 dark:text-slate-300 mt-5 leading-relaxed">
-            DEVNEXUS TECH is a newly launched software development and AI solutions company built to unite enterprise
-            architectural standards with agile, transparent execution.
-          </p>
+      <section className="py-16 sm:py-20 bg-white dark:bg-navy-900/40 border-b border-slate-200 dark:border-slate-800/80 architectural-grid">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl">
+            <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-electric-400 font-semibold">
+              About DevNexus Tech • {COMPANY.tagline}
+            </span>
+            <h1 className="font-display text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white mt-3 leading-tight">
+              Independent Software &amp; AI Engineering Built on Integrity.
+            </h1>
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 mt-5 leading-relaxed">
+              DevNexus Tech is an independent software development business founded by Shabeer Ahmed—delivering scalable websites, custom software, SaaS platforms, mobile apps, and practical AI automation to clients across the US, UK, Canada, Europe, and Pakistan.
+            </p>
+          </div>
         </div>
       </section>
 

@@ -17,7 +17,13 @@ client/dist/
 projects/
 scratch/
 tests/
+tests-node/
+data/
+src/
+test-results/
 docs/
+postman/
+.vscode/
 *.docx
 *.ipynb
 *.bat

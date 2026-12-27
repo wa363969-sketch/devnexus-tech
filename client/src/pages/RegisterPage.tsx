@@ -58,8 +58,9 @@ export default function RegisterPage() {
   return (
     <>
       <SeoHead
-        title="Create Account — DEVNEXUS TECH"
-        description="Register a DEVNEXUS TECH client workspace using Google OAuth 2.0 or email and password."
+        title="Create Account — DevNexus Tech"
+        description="Register a DevNexus Tech client account using Google OAuth 2.0 or email."
+        noindex
       />
       <AuthSplitShell
         headline="Launch Your Digital Workspace."

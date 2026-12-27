@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2, Code2, ExternalLink, Server, ShieldCheck } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import { FALLBACK_PORTFOLIO } from '../data/companyData';
+import { buildBreadcrumbSchema } from '../lib/structuredData';
+import { apiUrl } from '../lib/api';
 import type { PortfolioProject } from '../types';
 
 export default function ProjectDetailPage({ portfolio }: { portfolio?: PortfolioProject[] }) {
@@ -17,7 +19,7 @@ export default function ProjectDetailPage({ portfolio }: { portfolio?: Portfolio
     const localMatch = initialList.find((p) => p.slug === slug);
     if (localMatch) setProject(localMatch);
     if (slug) {
-      fetch(`/api/portfolio/${encodeURIComponent(slug)}`)
+      fetch(apiUrl(`/api/portfolio/${encodeURIComponent(slug)}`))
         .then((r) => (r.ok ? r.json() : null))
         .then((json) => {
           if (json?.success && json.project) setProject(json.project);
@@ -47,8 +49,14 @@ export default function ProjectDetailPage({ portfolio }: { portfolio?: Portfolio
   return (
     <div className="bg-slate-50 dark:bg-navy-950 min-h-screen">
       <SeoHead
-        title={`${project.title} — DEVNEXUS TECH Case Study`}
+        title={`${project.title} — DevNexus Tech Case Study`}
         description={project.description}
+        canonicalPath={`/portfolio/${project.slug}`}
+        structuredData={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Portfolio', path: '/portfolio' },
+          { name: project.title, path: `/portfolio/${project.slug}` },
+        ])}
       />
 
       <section className="py-16 bg-white dark:bg-navy-900/40 border-b border-slate-200 dark:border-slate-800/80 architectural-grid">

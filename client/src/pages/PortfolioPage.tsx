@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, FolderGit2, ShieldCheck } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import { FALLBACK_PORTFOLIO } from '../data/companyData';
+import { buildBreadcrumbSchema } from '../lib/structuredData';
 import type { PortfolioProject } from '../types';
 
 export default function PortfolioPage({ portfolio }: { portfolio?: PortfolioProject[] }) {
@@ -31,8 +32,13 @@ export default function PortfolioPage({ portfolio }: { portfolio?: PortfolioProj
   return (
     <div className="bg-slate-50 dark:bg-navy-950 min-h-screen">
       <SeoHead
-        title="Portfolio & Architectural Concepts — DEVNEXUS TECH"
-        description="Explore DEVNEXUS TECH architectural concepts across custom software, AI automation, multi-tenant web applications, and global e-commerce."
+        title="Portfolio & Architectural Concepts — DevNexus Tech"
+        description="Explore DevNexus Tech architectural concepts across custom software, AI automation, multi-tenant web applications, and global commerce."
+        canonicalPath="/portfolio"
+        structuredData={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Portfolio', path: '/portfolio' },
+        ])}
       />
 
       <section className="py-20 bg-white dark:bg-navy-900/40 border-b border-slate-200 dark:border-slate-800/80 architectural-grid">

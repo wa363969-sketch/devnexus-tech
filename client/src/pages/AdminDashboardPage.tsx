@@ -22,6 +22,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { apiRequest, getStoredAdminKey, setStoredAdminKey } from '../lib/api';
 import AdminIntegrationsTab from '../components/admin/AdminIntegrationsTab';
+import AdminGeoMonitorTab from '../components/admin/AdminGeoMonitorTab';
 import SeoHead from '../components/SeoHead';
 import type {
   ClientProject,
@@ -42,7 +43,8 @@ type AdminTab =
   | 'testimonials'
   | 'billing'
   | 'content'
-  | 'integrations';
+  | 'integrations'
+  | 'geo_monitor';
 
 export default function AdminDashboardPage({ onContentUpdated }: { onContentUpdated?: () => void }) {
   const { user, logout } = useAuth();
@@ -281,7 +283,7 @@ export default function AdminDashboardPage({ onContentUpdated }: { onContentUpda
   if (!authorized) {
     return (
       <div className="min-h-[75vh] flex items-center justify-center px-4 py-12 bg-slate-50 dark:bg-navy-950">
-        <SeoHead title="Admin Authentication — DEVNEXUS TECH" description="Protected DEVNEXUS TECH operations console." />
+        <SeoHead title="Admin Authentication — DEVNEXUS TECH" description="Protected DEVNEXUS TECH operations console." noindex />
         <div className="architectural-card rounded-3xl p-8 max-w-md w-full space-y-5">
           <div className="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-600 dark:text-electric-400">
             <Lock className="w-6 h-6" />
@@ -359,11 +361,12 @@ export default function AdminDashboardPage({ onContentUpdated }: { onContentUpda
     { id: 'billing', label: 'Invoices', icon: CreditCard },
     { id: 'content', label: 'Site Content', icon: Settings },
     { id: 'integrations', label: 'APIs & Audit', icon: Sparkles },
+    { id: 'geo_monitor', label: 'GEO / AEO Monitor', icon: BarChart3 },
   ];
 
   return (
     <div className="bg-slate-50 dark:bg-navy-950 min-h-screen py-10">
-      <SeoHead title="Admin Command Center — DEVNEXUS TECH" description="Enterprise CRM, CMS & API management console." />
+      <SeoHead title="Admin Command Center — DEVNEXUS TECH" description="Enterprise CRM, CMS & API management console." noindex />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Header */}
@@ -875,6 +878,9 @@ export default function AdminDashboardPage({ onContentUpdated }: { onContentUpda
             onRefresh={() => void loadAllAdminData()}
           />
         )}
+
+        {/* GEO / AEO VISIBILITY MONITOR */}
+        {activeTab === 'geo_monitor' && <AdminGeoMonitorTab />}
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -14,44 +14,67 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import SeoHead from '../components/SeoHead';
-import { COMPANY, FALLBACK_SERVICES } from '../data/companyData';
+import { COMPANY, ONE_LINE_SERVICES } from '../data/companyData';
 import { apiRequest } from '../lib/api';
+import { trackConversionEvent } from '../lib/analytics';
+import { buildBreadcrumbSchema, SITE_URL } from '../lib/structuredData';
 import { useAuth } from '../context/AuthContext';
 import type { ServiceItem } from '../types';
 
 const COUNTRIES = [
-  'Pakistan',
-  'United Kingdom',
   'United States',
+  'United Kingdom',
   'Canada',
+  'Germany',
+  'France',
+  'Pakistan',
   'United Arab Emirates',
   'Australia',
-  'Saudi Arabia',
-  'Germany',
   'Singapore',
   'Other International',
 ];
 
 const BUDGET_RANGES = [
-  '$500 – $1,500 USD (or PKR 150k – 400k)',
-  '$1,500 – $3,500 USD (or PKR 400k – 950k)',
-  '$3,500 – $7,500 USD (Full-Stack / AI Platform)',
-  '$7,500+ USD (Custom Enterprise Engagement)',
+  'Prefer to discuss / Not fixed yet (Optional)',
+  '$500 – $1,500 USD (Website / Automation MVP)',
+  '$1,500 – $3,500 USD (Web App / E-Commerce)',
+  '$3,500 – $7,500 USD (SaaS / Mobile / Custom Software)',
+  '$7,500+ USD (Comprehensive Platform)',
 ];
 
 export default function ContactPage({ services }: { services?: ServiceItem[] }) {
   const [searchParams] = useSearchParams();
   const { user } = useAuth();
-  const serviceOptions = services && services.length > 0 ? services : FALLBACK_SERVICES;
+  const serviceOptions =
+    services && services.length > 0
+      ? services.map((s) => ({ slug: s.slug, title: s.title }))
+      : ONE_LINE_SERVICES.map((s) => ({ slug: s.slug, title: s.title }));
+
+  const contactSchemas = useMemo(
+    () => [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Contact Us', path: '/contact' },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        url: `${SITE_URL}/contact`,
+        name: 'Contact DevNexus Tech',
+        description: 'Request a consultation or software project quote from Shabeer Ahmed at DevNexus Tech.',
+      },
+    ],
+    []
+  );
 
   const [form, setForm] = useState({
     full_name: user?.name || '',
     email: user?.email || '',
     phone: '',
     company_name: '',
-    country: 'Pakistan',
+    country: 'United States',
     project_type: searchParams.get('service') || serviceOptions[0].title,
-    budget: BUDGET_RANGES[1],
+    budget: BUDGET_RANGES[0],
     message: '',
     _gotcha: '',
   });
@@ -81,7 +104,6 @@ export default function ContactPage({ services }: { services?: ServiceItem[] }) 
       nextErrors.email = 'Please enter a valid email address.';
     }
     if (!form.project_type.trim()) nextErrors.project_type = 'Please select the service required.';
-    if (!form.budget.trim()) nextErrors.budget = 'Please choose an estimated budget range.';
     if (form.message.trim().length < 10) {
       nextErrors.message = 'Please describe your project details (minimum 10 characters).';
     }
@@ -118,6 +140,7 @@ export default function ContactPage({ services }: { services?: ServiceItem[] }) 
         } catch {
           // ignore if blocked
         }
+        trackConversionEvent('contact_form_submit', form.project_type);
         const emailSent = res.data.integrations?.email?.admin_notification?.sent;
         setFeedback({
           type: 'success',
@@ -153,22 +176,25 @@ export default function ContactPage({ services }: { services?: ServiceItem[] }) 
   return (
     <div className="bg-slate-50 dark:bg-navy-950 min-h-screen">
       <SeoHead
-        title="Contact Us — DEVNEXUS TECH | Start Your Software or AI Consultation"
-        description="Contact DEVNEXUS TECH for custom software development, web applications, e-commerce, and AI automation in Pakistan and globally."
+        title="Contact Us — DevNexus Tech | Start Your Software or AI Consultation"
+        description="Contact DevNexus Tech for website development, web applications, mobile apps, SaaS platforms, custom software, and AI automation."
+        canonicalPath="/contact"
+        structuredData={contactSchemas}
       />
 
-      <section className="py-20 bg-white dark:bg-navy-900/40 border-b border-slate-200 dark:border-slate-800/80 architectural-grid">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-electric-400 font-semibold">
-            Contact Engineering Desk
-          </span>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mt-3">
-            Let&apos;s Discuss Your Technical Roadmap.
-          </h1>
-          <p className="text-lg text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
-            Reach out directly via our validated inquiry form, WhatsApp, or email. All inquiries are handled directly by
-            senior engineering leadership.
-          </p>
+      <section className="py-16 sm:py-20 bg-white dark:bg-navy-900/40 border-b border-slate-200 dark:border-slate-800/80 architectural-grid">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl">
+            <span className="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-electric-400 font-semibold">
+              Contact DevNexus Tech
+            </span>
+            <h1 className="font-display text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white mt-3">
+              Let&apos;s Discuss Your Project Goals.
+            </h1>
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+              Reach out directly via our validated consultation form, WhatsApp, or email ({COMPANY.contact.directEmail}).
+            </p>
+          </div>
         </div>
       </section>
 
@@ -186,7 +212,8 @@ export default function ContactPage({ services }: { services?: ServiceItem[] }) 
                   href={COMPANY.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 hover:border-emerald-500/60 transition-colors"
+                  onClick={() => trackConversionEvent('whatsapp_click', 'contact_page_whatsapp')}
+                  className="flex items-center justify-between p-4 min-h-[56px] rounded-2xl bg-emerald-500/10 border border-emerald-500/30 hover:border-emerald-500/60 transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <MessageSquare className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -201,8 +228,9 @@ export default function ContactPage({ services }: { services?: ServiceItem[] }) 
                 </a>
 
                 <a
-                  href={`mailto:${COMPANY.contact.directEmail}?subject=${encodeURIComponent('DEVNEXUS TECH Project Inquiry')}`}
-                  className="flex items-center justify-between p-4 rounded-2xl bg-sky-500/10 border border-sky-500/30 hover:border-sky-500/60 transition-colors"
+                  href={`mailto:${COMPANY.contact.directEmail}?subject=${encodeURIComponent('DevNexus Tech Project Inquiry')}`}
+                  onClick={() => trackConversionEvent('email_click', 'contact_page_email')}
+                  className="flex items-center justify-between p-4 min-h-[56px] rounded-2xl bg-sky-500/10 border border-sky-500/30 hover:border-sky-500/60 transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <Mail className="w-5 h-5 text-sky-600 dark:text-electric-400" />
@@ -377,7 +405,7 @@ export default function ContactPage({ services }: { services?: ServiceItem[] }) 
 
                   <div>
                     <label className="block text-xs font-mono text-slate-600 dark:text-slate-300 mb-1.5">
-                      Budget *
+                      Project Budget (optional)
                     </label>
                     <select
                       value={form.budget}

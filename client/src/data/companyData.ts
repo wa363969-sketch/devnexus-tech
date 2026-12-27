@@ -1,26 +1,28 @@
 import type { PortfolioProject, ServiceItem, TestimonialItem } from '../types';
 
 export const COMPANY = {
-  name: 'DEVNEXUS TECH',
-  tagline: 'Engineering Digital Excellence.',
-  heroHeadline: "Engineering Tomorrow's Digital World.",
+  name: 'DevNexus Tech',
+  displayName: 'DEVNEXUS TECH',
+  tagline: 'Dream. Develop. Deploy.',
+  slogan: 'Innovation Beyond Limits.',
+  heroHeadline: 'Turning Ideas Into Powerful Digital Solutions.',
   heroSubtext:
-    'We build intelligent software, scalable digital products and AI-powered solutions that help businesses move forward.',
-  industry: 'Software Development & AI Solutions',
-  foundedStage: 'Newly Launched Engineering Studio • Accepting Founding Clients',
-  markets: 'Pakistan & International (UK, USA, Canada, UAE, Australia, Europe)',
+    'We design and develop modern websites, applications, custom software, and AI-powered solutions that help businesses move forward.',
+  industry: 'Software Development & Digital Technology Solutions',
+  foundedStage: 'Independent Software Studio • Accepting Founding & International Clients',
+  markets: 'United States, United Kingdom, Canada, Europe, Pakistan & International Clients',
   founder: {
     name: 'Shabeer Ahmed',
-    role: 'Founder & Principal Software Architect',
+    role: 'Founder & Software Architect',
     bio: [
-      'Shabeer Ahmed founded DEVNEXUS TECH with a straightforward engineering conviction: ambitious businesses in Pakistan and internationally deserve senior-grade architecture, clean maintainable code, and transparent communication without inflated corporate agency overhead.',
-      'Combining full-stack systems engineering in TypeScript, React, Next.js, Node.js, and Python with Appwrite backends, relational PostgreSQL modeling, and n8n + LLM automation, DEVNEXUS TECH bridges bespoke product engineering and practical AI execution.',
+      'Shabeer Ahmed leads DevNexus Tech as an independent software development studio built on one clear principle: startups, SMBs, and entrepreneurs worldwide deserve clean, reliable software architecture without inflated agency markups or handoffs to inexperienced tiers.',
+      'Working directly with clients across the United States, United Kingdom, Canada, Europe, and Pakistan, DevNexus Tech engineers production websites, scalable SaaS products, mobile apps, custom ERP/CRM software, and practical AI & n8n workflow automation.',
     ],
     credentials: [
-      'Full-Stack Architecture (React, Next.js, TypeScript, Node.js, Python)',
-      'Database & Backend Systems (PostgreSQL, Appwrite, SQLite, REST APIs)',
-      'AI & Automation Integration (OpenAI, Google Gemini, n8n Webhooks)',
-      'Direct Milestone Accountability & 100% Client IP Ownership',
+      'Full-Stack Web & SaaS Engineering (React, Next.js, TypeScript, Node.js, Python)',
+      'Database & Auth Architecture (PostgreSQL, Supabase, Appwrite, REST APIs)',
+      'AI Integration & Automation (OpenAI, Google Gemini, n8n Webhooks, WhatsApp Cloud API)',
+      'Technical SEO, Responsive UI/UX & 100% Client Source Code Ownership',
     ],
   },
   contact: {
@@ -29,16 +31,309 @@ export const COMPANY = {
     whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '923404942126',
     whatsappDisplay: '+92 340 4942126',
     whatsappUrl: `https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER || '923404942126'}?text=${encodeURIComponent(
-      'Hello DEVNEXUS TECH, I would like to discuss a software or AI project.'
+      'Hello DevNexus Tech, I would like to discuss a software, web, or AI project.'
     )}`,
     github: 'https://github.com/wa363969-sketch',
     linkedin: 'https://linkedin.com/in/shabeer-ahmed-dev',
     googleForm:
       'https://docs.google.com/forms/d/e/1FAIpQLSfePKBNa0Ah7SOB3bCidNwk12Pbc6uwuPYarbwXOGKyj3QG7w/viewform',
-    responseSla: 'Under 24 Hours (Business Days)',
-    timezones: 'PKT (UTC+5) with UK GMT, US EST/PST, UAE GST & AU AEST overlap',
+    responseSla: 'Within 24 Hours (Business Days)',
+    timezones: 'PKT (UTC+5) overlapping UK GMT, US EST/PST & EU CET',
   },
 };
+
+export interface CoreBuildService {
+  slug: string;
+  catalogSlug: string;
+  title: string;
+  oneLineDesc: string;
+  icon: 'globe' | 'layers' | 'smartphone' | 'cpu' | 'rocket' | 'bot' | 'database' | 'palette' | 'search';
+  badge: string;
+  whatItIs: string;
+  whoNeedsIt: string;
+  problemsSolved: string[];
+  technologies: string[];
+  processSummary: string;
+  benefits: string[];
+  faqs: Array<{ q: string; a: string }>;
+}
+
+export const ONE_LINE_SERVICES: CoreBuildService[] = [
+  {
+    slug: 'website-development',
+    catalogSlug: 'website-development',
+    title: 'Website Development',
+    oneLineDesc: 'Modern, responsive websites designed to strengthen your online presence.',
+    icon: 'globe',
+    badge: 'Core Service',
+    whatItIs:
+      'Custom, search-engine-ready websites engineered with semantic HTML, fast frontend rendering, responsive breakpoints, and clean conversion paths.',
+    whoNeedsIt:
+      'Founders, consulting firms, service businesses, and growing companies seeking international credibility and qualified organic leads.',
+    problemsSolved: [
+      'Slow, non-responsive brochure sites that fail mobile Core Web Vitals.',
+      'Generic templates lacking clear messaging, technical SEO, or working lead capture.',
+      'Poor accessibility, broken HTTPS configurations, and weak Google discoverability.',
+    ],
+    technologies: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Schema.org JSON-LD'],
+    processSummary: 'Discovery & Messaging -> Responsive UI Architecture -> Clean Code & SEO Markup -> Security Headers & Launch.',
+    benefits: [
+      'Mobile-first layouts verified from 320px smartphones to 4K monitors',
+      'Clean technical SEO foundations (canonical tags, sitemaps, structured data)',
+      '100% repository and deployment ownership with zero lock-in',
+    ],
+    faqs: [
+      {
+        q: 'How long does custom website development take?',
+        a: 'A focused corporate or conversion website typically ships in 2 to 4 weeks depending on content readiness and custom interactive modules.',
+      },
+      {
+        q: 'Is technical SEO included when you build a website?',
+        a: 'Yes. Every website includes clean heading hierarchy, canonical URLs, XML sitemaps, Open Graph metadata, and valid structured data.',
+      },
+    ],
+  },
+  {
+    slug: 'web-application-development',
+    catalogSlug: 'web-application-development',
+    title: 'Web Application Development',
+    oneLineDesc: 'Powerful web applications built around your business requirements.',
+    icon: 'layers',
+    badge: 'Full-Stack',
+    whatItIs:
+      'Interactive browser-based applications with user accounts, role-based permissions, database workflows, payment gateways, and REST APIs.',
+    whoNeedsIt:
+      'Businesses launching client portals, online booking systems, multi-currency commerce platforms, or interactive service dashboards.',
+    problemsSolved: [
+      'Manual customer intake and disconnected spreadsheets slowing operations.',
+      'Unauthenticated forms lacking status tracking, billing, or user portals.',
+      'Frontend-heavy apps exposing API keys or lacking server validation.',
+    ],
+    technologies: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Python Flask', 'PostgreSQL', 'Appwrite'],
+    processSummary: 'Requirements Mapping -> Relational Schema & Auth -> Agile Feature Sprints -> Automated QA & Production Deploy.',
+    benefits: [
+      'Server-verified authentication and strict role-based data isolation',
+      'Integrated international & regional payments (Stripe, PayPal, Payoneer, JazzCash, Easypaisa)',
+      'Scalable modular architecture ready for iterative feature expansion',
+    ],
+    faqs: [
+      {
+        q: 'Can a web application grow into a SaaS platform later?',
+        a: 'Yes. By designing normalized relational tables and clean API boundaries early, a single-organization portal extends cleanly into multi-tenant SaaS.',
+      },
+    ],
+  },
+  {
+    slug: 'mobile-app-development',
+    catalogSlug: 'mobile-app-development',
+    title: 'Mobile App Development',
+    oneLineDesc: 'User-friendly Android and iOS applications for your customers.',
+    icon: 'smartphone',
+    badge: 'Android & iOS',
+    whatItIs:
+      'Mobile experiences built with shared cross-platform engineering or modern Progressive Web & native API architectures tailored for iOS and Android.',
+    whoNeedsIt:
+      'Startups, service providers, and commerce brands whose customers interact primarily from mobile devices.',
+    problemsSolved: [
+      'High cost of maintaining duplicate Android and iOS codebases from scratch.',
+      'Sluggish mobile checkout or booking flows designed desktop-first.',
+      'Disconnected mobile apps that fail to sync reliably with web backends.',
+    ],
+    technologies: ['React Native', 'TypeScript', 'REST APIs', 'Appwrite', 'PostgreSQL'],
+    processSummary: 'Mobile Flow Wireframing -> Shared Component Core -> API Sync & Auth -> Device Testing & Store Readiness.',
+    benefits: [
+      'Consistent Android and iOS user experience from a unified engineering workflow',
+      'Shared backend APIs across web and mobile applications',
+      'Offline-resilient state handling and touch-optimized interactions',
+    ],
+    faqs: [
+      {
+        q: 'Should startups build cross-platform or native mobile apps first?',
+        a: 'Most startups benefit from cross-platform architecture (such as React Native) for faster Android and iOS validation from a shared codebase, reserving pure native code for heavy device-level graphics or hardware sensors.',
+      },
+    ],
+  },
+  {
+    slug: 'custom-software-development',
+    catalogSlug: 'custom-software-development',
+    title: 'Custom Software Development',
+    oneLineDesc: 'Tailored software solutions that simplify complex business operations.',
+    icon: 'cpu',
+    badge: 'Bespoke Systems',
+    whatItIs:
+      'Domain-specific software platforms, data pipelines, and internal operational tools designed from the ground up around your exact workflows.',
+    whoNeedsIt:
+      'Operations teams, logistics firms, healthcare practices, and growing SMBs outgrowing rigid off-the-shelf software.',
+    problemsSolved: [
+      'Paying for multiple bloated SaaS subscriptions that still leave manual gaps.',
+      'Human copy-paste errors across spreadsheets, billing tools, and reports.',
+      'Compliance or workflow rules that off-the-shelf tools cannot enforce.',
+    ],
+    technologies: ['Python', 'Node.js', 'PostgreSQL', 'TypeScript', 'React', 'REST Webhooks'],
+    processSummary: 'Workflow Audit -> Domain Data Modeling -> Core Rules Engine -> QA, Handover & Documentation.',
+    benefits: [
+      'Zero recurring per-seat SaaS licensing lock-in',
+      'Strict input validation, audit logging, and permission boundaries',
+      'Built strictly around how your business actually operates',
+    ],
+    faqs: [
+      {
+        q: 'When does custom software make more sense than off-the-shelf SaaS?',
+        a: 'Custom software delivers strong ROI when proprietary workflows create a competitive edge, manual spreadsheet glue wastes hours weekly, or per-seat SaaS pricing scales faster than headcount value.',
+      },
+    ],
+  },
+  {
+    slug: 'saas-development',
+    catalogSlug: 'saas-development',
+    title: 'SaaS Development',
+    oneLineDesc: 'Scalable SaaS platforms built to turn ideas into digital products.',
+    icon: 'rocket',
+    badge: 'MVPs & Platforms',
+    whatItIs:
+      'End-to-end Software-as-a-Service engineering covering multi-tenant workspace isolation, onboarding, subscription billing, and customer dashboards.',
+    whoNeedsIt:
+      'Founders building a B2B/B2C software product MVP, technical entrepreneurs validating market demand, or agencies productizing internal tools.',
+    problemsSolved: [
+      'Over-engineered MVPs that burn months before reaching real users.',
+      'Weak tenant isolation leaking organization records across workspaces.',
+      'Broken webhook billing sync with Stripe or subscription lifecycle states.',
+    ],
+    technologies: ['React', 'Next.js', 'TypeScript', 'PostgreSQL', 'Stripe Webhooks', 'Appwrite Auth'],
+    processSummary: 'MVP Scope Cut -> Multi-Tenant Schema -> Core Product & Billing -> Beta Launch & Telemetry.',
+    benefits: [
+      'Fast MVP launch prioritization focused on core user value',
+      'Tenant-scoped security and signature-verified subscription webhooks',
+      'Clean architecture ready for analytics, metering, and API growth',
+    ],
+    faqs: [
+      {
+        q: 'What features belong in a first SaaS MVP?',
+        a: 'A lean SaaS MVP needs secure authentication, multi-tenant data isolation, one primary problem-solving workflow, billing or trial onboarding, and clear support/feedback capture.',
+      },
+    ],
+  },
+  {
+    slug: 'ai-integration-automation',
+    catalogSlug: 'ai-integration-automation',
+    title: 'AI Integration & Automation',
+    oneLineDesc: 'Intelligent automation that reduces repetitive work and improves efficiency.',
+    icon: 'bot',
+    badge: 'OpenAI • Gemini • n8n',
+    whatItIs:
+      'Server-side LLM integration (OpenAI & Google Gemini), retrieval-grounded AI Chatbots, WhatsApp Cloud API flows, and n8n workflow orchestration.',
+    whoNeedsIt:
+      'Businesses spending hours answering repetitive inquiries, qualifying leads manually, or syncing form submissions across CRM, email, and WhatsApp.',
+    problemsSolved: [
+      'Slow response times causing international leads to drop off overnight.',
+      'Insecure AI widgets leaking API keys in browser JavaScript.',
+      'Disconnected CRM, email, WhatsApp, and task systems requiring manual copy-paste.',
+    ],
+    technologies: ['OpenAI API', 'Google Gemini', 'n8n', 'WhatsApp Cloud API', 'Supabase pgvector', 'Python'],
+    processSummary: 'Bottleneck Audit -> Server AI Gateway -> n8n Webhook Orchestration -> Prompt Guardrails & Monitoring.',
+    benefits: [
+      'Zero browser key exposure — all AI requests authenticate server-side',
+      'Consistent omnichannel experience across Web Chat and WhatsApp Business',
+      'Human-takeover controls and lead priority alerts straight to your phone',
+    ],
+    faqs: [
+      {
+        q: 'Can AI automation integrate with existing CRM and email tools?',
+        a: 'Yes. Using n8n and signed webhooks, AI qualification and customer messaging connect smoothly with CRMs, Google Workspace, Slack, Resend, PostgreSQL, and WhatsApp Business Cloud API.',
+      },
+    ],
+  },
+  {
+    slug: 'erp-crm-development',
+    catalogSlug: 'erp-crm-development',
+    title: 'ERP & CRM Development',
+    oneLineDesc: 'Centralized business systems to manage customers, operations, and workflows.',
+    icon: 'database',
+    badge: 'Business Systems',
+    whatItIs:
+      'Unified customer relationship (CRM) and enterprise resource planning (ERP) consoles for pipeline tracking, invoicing, projects, tasks, and analytics.',
+    whoNeedsIt:
+      'SMBs and growing service/commerce teams consolidating customer records, quotations, invoices, inventory, and team accountability.',
+    problemsSolved: [
+      'Customer inquiries lost across scattered email threads and WhatsApp chats.',
+      'Lack of real-time visibility into open project milestones and unpaid invoices.',
+      'Manual status reporting instead of self-service client portals.',
+    ],
+    technologies: ['React', 'TypeScript', 'PostgreSQL', 'Python Flask', 'Appwrite', 'Role-Based Auth'],
+    processSummary: 'Pipeline Mapping -> Database Schema & Permissions -> Admin & Client Consoles -> Audit Logging & Training.',
+    benefits: [
+      'Unified client portal paired with a protected admin control center',
+      'Structured quotation-to-invoice workflows and communication logs',
+      'Role-based access controls protecting sensitive client billing records',
+    ],
+    faqs: [
+      {
+        q: 'What is the difference between a CRM and an ERP system?',
+        a: 'A CRM focuses on front-office customer interactions (leads, sales pipelines, communications), while an ERP manages back-office operations (finance, invoicing, tasks, projects, inventory). Custom combined systems connect both without duplicate data entry.',
+      },
+    ],
+  },
+  {
+    slug: 'ui-ux-design',
+    catalogSlug: 'ui-ux-design',
+    title: 'UI/UX Design',
+    oneLineDesc: 'Clean, intuitive interfaces focused on usability and user experience.',
+    icon: 'palette',
+    badge: 'Figma & Design Systems',
+    whatItIs:
+      'User-centered interface architecture, responsive layouts, design token systems, and interactive Figma prototypes built before production engineering.',
+    whoNeedsIt:
+      'Founders turning raw product ideas into visual prototypes and businesses refreshing cluttered legacy dashboards.',
+    problemsSolved: [
+      'Confusing navigation and cramped mobile layouts hurting conversions.',
+      'Inconsistent typography, poor contrast ratios, and visual clutter.',
+      'Costly engineering rework caused by coding without validated flows.',
+    ],
+    technologies: ['Figma', 'Tailwind Design Tokens', 'Responsive Grid Systems', 'WCAG Accessibility'],
+    processSummary: 'User Journey Mapping -> Wireframes -> Interactive UI Kit -> Responsive Handoff Specs.',
+    benefits: [
+      'Readable fluid typography and comfortable mobile touch targets (>= 44px)',
+      'Dark and light theme consistency engineered from design tokens',
+      'Clear conversion hierarchy prioritizing clarity over decoration',
+    ],
+    faqs: [
+      {
+        q: 'Do I receive editable Figma design files?',
+        a: 'Yes. All wireframes, components, and color/typography design tokens are handed over cleanly with full ownership.',
+      },
+    ],
+  },
+  {
+    slug: 'seo-website-optimization',
+    catalogSlug: 'seo-website-optimization',
+    title: 'SEO & Website Optimization',
+    oneLineDesc: 'Search-friendly websites optimized for performance and discoverability.',
+    icon: 'search',
+    badge: 'SEO • GEO • Performance',
+    whatItIs:
+      'Technical SEO audits, Core Web Vitals optimization, semantic markup, Schema.org JSON-LD, XML sitemaps, security headers, and AI answer-engine structuring.',
+    whoNeedsIt:
+      'Businesses with live websites that load slowly, fail mobile responsiveness checks, lack HTTPS security headers, or struggle to rank for buyer-intent queries.',
+    problemsSolved: [
+      'Missing canonical URLs, broken sitemaps, and thin non-structured pages.',
+      'Large bundle bloat, layout shifts (CLS), and slow mobile load times.',
+      'Weak visibility in traditional search and emerging AI answer engines.',
+    ],
+    technologies: ['Schema.org JSON-LD', 'Core Web Vitals', 'Vite Code Splitting', 'HTTPS Security Headers', 'Answer-First Architecture'],
+    processSummary: 'Technical Audit -> Metadata & Schema Implementation -> Speed & Responsive Fixes -> Verification & Roadmap.',
+    benefits: [
+      'Clean crawlability for search engines and AI search citations',
+      'Hardened HTTP security headers (HSTS, CSP, Referrer-Policy, X-Content-Type-Options)',
+      'Faster mobile interaction with reduced bundle sizes and lazy loading',
+    ],
+    faqs: [
+      {
+        q: 'Can SEO guarantees guarantee #1 rankings or AI mentions?',
+        a: 'No ethical engineer guarantees #1 rankings or AI mentions. Instead, we implement measurable technical foundations—clean semantics, fast Core Web Vitals, valid structured data, and genuinely helpful answer-first content.',
+      },
+    ],
+  },
+];
 
 export const TECHNOLOGIES = [
   {

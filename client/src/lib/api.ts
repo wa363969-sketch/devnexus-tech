@@ -2,6 +2,13 @@ import { account, isAppwriteConfigured } from './appwrite';
 import type { PublicBootstrapData } from '../types';
 
 const ADMIN_KEY_STORAGE = 'devnexus_admin_key_session';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+
+export function apiUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return API_BASE ? `${API_BASE}${normalized}` : normalized;
+}
 
 export function getStoredAdminKey(): string {
   try {
@@ -56,7 +63,7 @@ export async function apiRequest<T = any>(
   } = {}
 ): Promise<{ ok: boolean; status: number; data: T }> {
   const baseHeaders = await getAuthHeaders(Boolean(options.admin));
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     method: options.method || 'GET',
     headers: {
       ...baseHeaders,
@@ -71,7 +78,7 @@ export async function apiRequest<T = any>(
 
 export async function fetchPublicBootstrap(): Promise<PublicBootstrapData | null> {
   try {
-    const res = await fetch('/api/public/bootstrap');
+    const res = await fetch(apiUrl('/api/public/bootstrap'));
     if (!res.ok) return null;
     const json = await res.json();
     return json.success ? (json as PublicBootstrapData) : null;

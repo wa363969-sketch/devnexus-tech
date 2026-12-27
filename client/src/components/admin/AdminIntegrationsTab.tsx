@@ -108,7 +108,7 @@ export default function AdminIntegrationsTab({
               )}
             </div>
 
-            {(key === 'appwrite' || key === 'n8n') && (
+            {(key === 'appwrite' || key === 'n8n' || key === 'clickup' || key === 'jira') && (
               <button
                 type="button"
                 onClick={() => void runTest(key)}

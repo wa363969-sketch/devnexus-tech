@@ -71,8 +71,9 @@ export default function LoginPage() {
   return (
     <>
       <SeoHead
-        title="Sign In — DEVNEXUS TECH Client Portal"
-        description="Sign in securely to DEVNEXUS TECH using Google OAuth 2.0 or email and password via Appwrite Authentication."
+        title="Sign In — DevNexus Tech Client Portal"
+        description="Sign in securely to DevNexus Tech using Google OAuth 2.0 or email and password."
+        noindex
       />
       <AuthSplitShell
         headline="Welcome Back to DEVNEXUS TECH."

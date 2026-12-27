@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, FileText, ShieldCheck } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
+import { buildBreadcrumbSchema } from '../lib/structuredData';
 
 export default function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
   const isPrivacy = type === 'privacy';
@@ -9,8 +10,13 @@ export default function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
   return (
     <div className="bg-slate-50 dark:bg-navy-950 min-h-screen py-16">
       <SeoHead
-        title={`${isPrivacy ? 'Privacy Policy' : 'Terms of Service'} — DEVNEXUS TECH`}
-        description="DEVNEXUS TECH confidentiality, data security, NDA practices, and intellectual property terms."
+        title={`${isPrivacy ? 'Privacy Policy' : 'Terms of Service'} — DevNexus Tech`}
+        description="DevNexus Tech confidentiality, data security, analytics consent, and intellectual property ownership terms."
+        canonicalPath={isPrivacy ? '/legal/privacy' : '/legal/terms'}
+        structuredData={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: isPrivacy ? 'Privacy Policy' : 'Terms of Service', path: isPrivacy ? '/legal/privacy' : '/legal/terms' },
+        ])}
       />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <Link to="/" className="inline-flex items-center gap-2 text-xs font-mono text-sky-600 dark:text-electric-400">

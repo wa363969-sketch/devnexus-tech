@@ -59,7 +59,7 @@ export default function InteractiveArchitectureConsole() {
 
   return (
     <div className="w-full rounded-2xl overflow-hidden bg-navy-950 border border-slate-700/80 shadow-2xl">
-      <div className="bg-navy-900/95 px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800">
+      <div className="bg-navy-900/95 px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
           <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
@@ -70,13 +70,13 @@ export default function InteractiveArchitectureConsole() {
           </span>
         </div>
 
-        <div className="flex items-center gap-1 bg-navy-950 p-1 rounded-lg border border-slate-800">
+        <div className="flex flex-wrap items-center gap-1 bg-navy-950 p-1 rounded-lg border border-slate-800 max-w-full overflow-x-auto">
           {Object.keys(CODE_TABS).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`px-2.5 py-1 text-[11px] font-mono rounded transition-colors cursor-pointer ${
+              className={`px-2.5 min-h-[36px] text-[11px] font-mono rounded transition-colors cursor-pointer shrink-0 ${
                 activeTab === tab
                   ? 'bg-electric-500/20 text-electric-400 font-semibold'
                   : 'text-slate-400 hover:text-slate-200'
@@ -92,7 +92,7 @@ export default function InteractiveArchitectureConsole() {
             type="button"
             onClick={handleCheck}
             disabled={running}
-            className="inline-flex items-center gap-1 text-[11px] font-mono px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1 text-[11px] font-mono px-3 min-h-[36px] rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 cursor-pointer disabled:opacity-60"
           >
             <Play className="w-3 h-3" />
             <span>Verify</span>
@@ -100,7 +100,7 @@ export default function InteractiveArchitectureConsole() {
           <button
             type="button"
             onClick={handleCopy}
-            className="p-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+            className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
             aria-label="Copy blueprint snippet"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}

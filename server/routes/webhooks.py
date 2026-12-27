@@ -15,6 +15,7 @@ from server.services.payment_service import verify_stripe_webhook_signature
 from server.services.n8n_service import dispatch_n8n_event
 
 webhooks_bp = Blueprint("webhooks", __name__, url_prefix="/api/webhooks")
+_PROCESSED_WAMIDS: set[str] = set()
 
 
 @webhooks_bp.route("/stripe", methods=["POST"])
@@ -120,6 +121,23 @@ def whatsapp_webhook():
         return jsonify({"error": "Verification failed."}), 403
 
     payload = request.get_json(silent=True) or {}
+
+    # Extract WhatsApp Cloud API message ID for idempotency
+    wamid = None
+    try:
+        entries = payload.get("entry") or []
+        changes = (entries[0].get("changes") or []) if entries else []
+        messages = ((changes[0].get("value") or {}).get("messages") or []) if changes else []
+        if messages:
+            wamid = messages[0].get("id")
+    except Exception:
+        wamid = None
+
+    if wamid:
+        if wamid in _PROCESSED_WAMIDS:
+            return jsonify({"status": "duplicate_skipped", "wamid": wamid}), 200
+        _PROCESSED_WAMIDS.add(wamid)
+
     db.session.add(
         CommunicationLog(
             client_email="whatsapp-webhook@system.local",

@@ -38,6 +38,7 @@ coverage.xml
 *.sqlite
 *.sqlite3
 server/inquiries.db
+data/
 
 # --- Node / Frontend ---
 node_modules/
@@ -83,3 +84,10 @@ ehthumbs.db
 *.temp
 scratch/
 projects/__temp/
+
+.vercel
+.env*
+!.env.example
+!client/.env.example
+!server/.env.example
+test-results/

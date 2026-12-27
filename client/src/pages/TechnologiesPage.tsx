@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Cpu } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import { TECHNOLOGIES } from '../data/companyData';
+import { buildBreadcrumbSchema } from '../lib/structuredData';
 
 export default function TechnologiesPage() {
   const [filter, setFilter] = useState('All');
@@ -12,8 +13,13 @@ export default function TechnologiesPage() {
   return (
     <div className="bg-slate-50 dark:bg-navy-950 min-h-screen">
       <SeoHead
-        title="Technologies — DEVNEXUS TECH | React, Next.js, Node.js, Python, PostgreSQL, Appwrite, n8n"
-        description="Explore the core engineering technologies at DEVNEXUS TECH: HTML/CSS/JavaScript, React, Next.js, Node.js, Python, PostgreSQL, Appwrite, n8n, Figma, and Git/GitHub."
+        title="Technologies — DevNexus Tech | React, Next.js, Node.js, Python, PostgreSQL, n8n"
+        description="Explore the engineering stack at DevNexus Tech: React, Next.js, TypeScript, Node.js, Python, PostgreSQL, Appwrite, n8n, Figma, and GitHub."
+        canonicalPath="/technologies"
+        structuredData={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Technologies', path: '/technologies' },
+        ])}
       />
 
       <section className="py-20 bg-white dark:bg-navy-900/40 border-b border-slate-200 dark:border-slate-800/80 architectural-grid">

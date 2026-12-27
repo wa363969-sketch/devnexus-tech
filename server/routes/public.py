@@ -28,6 +28,8 @@ from server.services.email_service import send_inquiry_emails
 from server.services.whatsapp_service import notify_admin_whatsapp
 from server.services.n8n_service import dispatch_n8n_event
 from server.services.appwrite_service import sync_inquiry_to_appwrite
+from server.services.clickup_service import create_clickup_inquiry_task
+from server.services.jira_service import create_jira_inquiry_issue
 
 public_bp = Blueprint("public", __name__, url_prefix="/api")
 
@@ -127,7 +129,7 @@ def submit_contact_inquiry():
     company_name = sanitize_text(data.get("company_name"), 140)
     country = sanitize_text(data.get("country") or "Pakistan", 80)
     project_type = sanitize_text(data.get("project_type"), 120)
-    budget = sanitize_text(data.get("budget"), 80)
+    budget = sanitize_text(data.get("budget") or "To be discussed (Optional)", 80)
     timeline = sanitize_text(data.get("timeline"), 80)
     message = sanitize_text(data.get("message"), 4000)
     source = sanitize_text(data.get("source") or "contact_form", 60)
@@ -140,8 +142,6 @@ def submit_contact_inquiry():
         errors["email"] = "Please provide a valid email address."
     if not project_type:
         errors["project_type"] = "Please select the service required."
-    if not budget:
-        errors["budget"] = "Please select an estimated budget range."
     if len(message) < 10:
         errors["message"] = "Please provide at least 10 characters describing your project details."
 
@@ -188,6 +188,8 @@ def submit_contact_inquiry():
         email_res = send_inquiry_emails(inquiry)
         whatsapp_res = notify_admin_whatsapp(inquiry)
         n8n_res = dispatch_n8n_event("inquiry.created", inquiry.to_dict())
+        clickup_res = create_clickup_inquiry_task(inquiry)
+        jira_res = create_jira_inquiry_issue(inquiry)
 
         db.session.add(
             CommunicationLog(
@@ -212,6 +214,8 @@ def submit_contact_inquiry():
                 "email": email_res,
                 "whatsapp": whatsapp_res,
                 "n8n": n8n_res,
+                "clickup": clickup_res,
+                "jira": jira_res,
             },
         }), 201
     except Exception as exc:

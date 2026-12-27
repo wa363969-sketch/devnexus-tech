@@ -27,8 +27,7 @@ DIST_DIR = BASE_DIR.parent / "client" / "dist"
 def create_app() -> Flask:
     flask_app = Flask(
         __name__,
-        static_folder=str(DIST_DIR) if DIST_DIR.exists() else None,
-        static_url_path="/",
+        static_folder=None,
     )
 
     flask_app.config["SECRET_KEY"] = Config.SECRET_KEY

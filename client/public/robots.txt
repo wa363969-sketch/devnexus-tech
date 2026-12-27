@@ -1,7 +1,83 @@
+# ==============================================================================
+# DEVNEXUS TECH — Crawler Access Policy (robots.txt)
+# Live Production Domain: https://devnexus-tech.vercel.app
+#
+# POLICY RATIONALE (Search Visibility vs. Model-Training Separation):
+# 1. Search Index & Answer-Engine Discovery Crawlers (ALLOWED on public routes):
+#    - Googlebot, Bingbot, Applebot: Core organic search indexing.
+#    - OAI-SearchBot (ChatGPT Search), PerplexityBot (Perplexity AI): Real-time
+#      search citation & answer discovery so DevNexus Tech pages can appear in
+#      grounded search citations.
+# 2. Foundation Model Pre-Training & Bulk Scrapers (SELECTIVELY RESTRICTED):
+#    - CCBot (Common Crawl), GPTBot, Google-Extended, ClaudeBot, Bytespider:
+#      Disallowed from bulk LLM pre-training ingestion while preserving live
+#      answer/search engine citations via OAI-SearchBot and PerplexityBot.
+#    - Purpose & trade-offs documented in docs/AI_CRAWLER_ACCESSIBILITY_REPORT.md.
+# 3. Private & Authenticated Areas (BLOCKED FOR ALL CRAWLERS):
+#    - /admin, /dashboard, /auth/, /login, /register, /api/
+# ==============================================================================
+
+# Search Visibility & Answer Engine Crawlers
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /auth/
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /auth/
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /auth/
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /auth/
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+
+# Bulk Model Training / Dataset Scrapers
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+# Default Rule for Other Compliant Crawlers
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /auth/
+Disallow: /login
+Disallow: /register
+Disallow: /api/
 
-Sitemap: https://devnexustech.com/sitemap.xml
+Sitemap: https://devnexus-tech.vercel.app/sitemap.xml

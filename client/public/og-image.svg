@@ -13,10 +13,10 @@
   <path d="M108 118H126C138.15 118 148 127.85 148 140C148 152.15 138.15 162 126 162H108V118Z" stroke="#38BDF8" stroke-width="4.5" stroke-linejoin="round"/>
   <path d="M120 130L138 148M138 130L120 148" stroke="#00D2FF" stroke-width="4" stroke-linecap="round"/>
   <text x="196" y="132" fill="#38BDF8" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="4">DEVNEXUS TECH</text>
-  <text x="196" y="166" fill="#94A3B8" font-family="Arial, sans-serif" font-size="19">Engineering Digital Excellence.</text>
-  <text x="88" y="285" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="64" font-weight="800">Engineering Tomorrow's</text>
-  <text x="88" y="362" fill="#00D2FF" font-family="Arial, sans-serif" font-size="64" font-weight="800">Digital World.</text>
-  <text x="88" y="438" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="26">Intelligent Software • Scalable Web Platforms • AI Automation</text>
-  <rect x="88" y="492" width="350" height="52" rx="26" fill="#0A1328" stroke="#1E3A5F"/>
-  <text x="116" y="525" fill="#38BDF8" font-family="monospace" font-size="20">Pakistan • UK • USA • CA • AU</text>
+  <text x="196" y="166" fill="#94A3B8" font-family="Arial, sans-serif" font-size="19">Dream. Develop. Deploy. • Innovation Beyond Limits.</text>
+  <text x="88" y="285" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="58" font-weight="800">Turning Ideas Into Powerful</text>
+  <text x="88" y="362" fill="#00D2FF" font-family="Arial, sans-serif" font-size="62" font-weight="800">Digital Solutions.</text>
+  <text x="88" y="438" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="24">Websites • SaaS • Custom Software • Mobile Apps • AI Automation</text>
+  <rect x="88" y="492" width="420" height="52" rx="26" fill="#0A1328" stroke="#1E3A5F"/>
+  <text x="116" y="525" fill="#38BDF8" font-family="monospace" font-size="19">US • UK • CA • Europe • PK</text>
 </svg>

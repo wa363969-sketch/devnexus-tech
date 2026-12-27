@@ -42,7 +42,7 @@ export function AuthCallbackPage() {
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4">
-      <SeoHead title="Authenticating — DEVNEXUS TECH" description="Completing OAuth 2.0 session verification." />
+      <SeoHead title="Authenticating — DEVNEXUS TECH" description="Completing OAuth 2.0 session verification." noindex />
       <div className="architectural-card rounded-3xl p-8 max-w-md w-full text-center space-y-4">
         {status === 'loading' && <Loader2 className="w-10 h-10 animate-spin text-sky-600 dark:text-electric-400 mx-auto" />}
         {status === 'success' && <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />}
@@ -92,7 +92,7 @@ export function EmailVerifyPage() {
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4">
-      <SeoHead title="Email Verification — DEVNEXUS TECH" description="Confirming account email ownership." />
+      <SeoHead title="Email Verification — DEVNEXUS TECH" description="Confirming account email ownership." noindex />
       <div className="architectural-card rounded-3xl p-8 max-w-md w-full text-center space-y-4">
         {status === 'loading' && <Loader2 className="w-10 h-10 animate-spin text-sky-600 mx-auto" />}
         {status === 'success' && <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />}
@@ -143,7 +143,7 @@ export function ResetPasswordPage() {
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4">
-      <SeoHead title="Set New Password — DEVNEXUS TECH" description="Complete password recovery." />
+      <SeoHead title="Set New Password — DEVNEXUS TECH" description="Complete password recovery." noindex />
       <form onSubmit={handleSubmit} className="architectural-card rounded-3xl p-8 max-w-md w-full space-y-4">
         <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">Choose a New Password</h1>
         {feedback && (
